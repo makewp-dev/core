@@ -1,0 +1,36 @@
+{
+  "name": "makewp/site",
+  "description": "Make WordPress sites, better.",
+  "type": "project",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "wordpress",
+    "wordpress-site"
+  ],
+  "homepage": "https://makewp-dev.github.io/site",
+  "support": {
+    "issues": "https://github.com/makewp-dev/site/issues",
+    "source": "https://github.com/makewp-dev/site"
+  },
+  "autoload": {
+    "psr-4": {
+      "MakeWP\\Site\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Taylor Gorman",
+      "email": "taylor@thegorman.group"
+    }
+  ],
+  "require": {
+    "php": ">=7.4"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+} 
