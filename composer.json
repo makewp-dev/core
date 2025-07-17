@@ -1,12 +1,11 @@
 {
   "name": "makewp/site",
   "description": "Make WordPress sites, better.",
-  "type": "project",
+  "type": "library",
   "version": "0.1.0",
   "license": "MIT",
   "keywords": [
-    "wordpress",
-    "wordpress-site"
+    "wordpress"
   ],
   "homepage": "https://makewp-dev.github.io/site",
   "support": {
