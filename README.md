@@ -1,10 +1,84 @@
-need to get this into a package
-for things that should be set for every site
-and not depend on a theme
-so should go in site-specific plugin?
-or be run alongside core?
-or should be in launchpad plugin?
-or yes and rename that to makewp plugin?
-i do like launchpad vs/+ jetpack, tho
-altho/and, tbh, i should strip out launchpad admin screen
-we are for developers
+# Make WP Site
+
+> Helpers for WordPress sites. Intended for a custom site must-use plugin, to survive theme changes.
+
+## Models
+
+```php
+use MakeWP\Site\Models;
+```
+
+### Register post types succinctly
+
+Outputs the same as [`wp scaffold post-type`](https://developer.wordpress.org/cli/commands/scaffold/post-type/).
+
+> **WARNING!** Labels and messages are currently English-only and don't support translation. A solve for this is on the to do list.
+
+```php
+# Shortest possible
+Models::register_post_type( 'article' );
+
+# Longer example
+Models::register_post_type( 'ox',
+  singular: 'Ox',
+  plural: 'Oxen',
+  supports: [ 'title', 'editor' ],
+  menu_icon: 'dashicons-pets',
+  options: [
+    'public' => true,
+    'has_archive' => false,
+  ],
+);
+```
+
+### Register taxonomies succinctly
+
+_Coming soon.._
+
+### Add excerpt to pages
+
+```php
+Models::page_supports_excerpt();
+```
+
+## Admin changes
+
+```php
+use MakeWP\Site\Admin;
+```
+
+### Disable file edits
+
+Disables file edits in browser.
+
+Disables file modifications, including core, theme, and plugin installs and updates except where `wp_get_environment_type()` is `local` or `development`.
+
+Can be overridden by your `wp-config.php`.
+
+```php
+Admin::disable_file_edits();
+```
+
+## Site changes
+
+### Stop guessing URLs
+
+Stops WordPress from redirecting a 404 to a similar URL.
+
+```php
+use MakeWP\Site\Site;
+
+Site::no_redirect_guess();
+```
+
+## Plugins
+
+### Bedrock
+
+Hides Bedrock's "Search engine indexing has been discouraged" admin notice.
+
+```php
+use MakeWP\Site\Plugins\Bedrock;
+
+Bedrock::remove_admin_notice();
+```
