@@ -1,5 +1,5 @@
 {
-  "name": "makewp/site",
+  "name": "makewp/core",
   "description": "Make WordPress sites, better.",
   "type": "library",
   "version": "0.1.0",
@@ -7,14 +7,14 @@
   "keywords": [
     "wordpress"
   ],
-  "homepage": "https://makewp.dev/packages/site",
+  "homepage": "https://makewp.dev/packages/core",
   "support": {
-    "issues": "https://github.com/makewp-dev/site/issues",
-    "source": "https://github.com/makewp-dev/site"
+    "issues": "https://github.com/makewp-dev/core/issues",
+    "source": "https://github.com/makewp-dev/core"
   },
   "autoload": {
     "psr-4": {
-      "MakeWP\\Site\\": "src/"
+      "MakeWP\\Core\\": "src/"
     }
   },
   "authors": [

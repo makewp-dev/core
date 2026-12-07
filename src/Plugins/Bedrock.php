@@ -5,7 +5,7 @@
  * @package MakeWP
  */
 
-namespace MakeWP\Site\Plugins;
+namespace MakeWP\Core\Plugins;
 
 /**
  * Bedrock boilerplate settings.

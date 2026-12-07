@@ -5,7 +5,7 @@
  * @package MakeWP
  */
 
-namespace MakeWP\Site;
+namespace MakeWP\Core;
 
 /**
  * Public site behavior.

@@ -2,7 +2,6 @@
 
 Delete when complete.
 
-- Rename package from Site to Core bc I need Site for a class, dangit.
 - Create some way for consumers to load our entire recommended set of changes.
 - Port code from Launchpad
 - Port code from Chinasource

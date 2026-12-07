@@ -1,11 +1,11 @@
-# Make WP Site
+# Make WP Core
 
 > Helpers for WordPress sites. Intended for a custom site must-use plugin, to survive theme changes.
 
 ## Models
 
 ```php
-use MakeWP\Site\Models;
+use MakeWP\Core\Models;
 ```
 
 ### Register post types succinctly
@@ -44,7 +44,7 @@ Models::page_supports_excerpt();
 ## Admin changes
 
 ```php
-use MakeWP\Site\Admin;
+use MakeWP\Core\Admin;
 ```
 
 ### Disable file edits
@@ -59,14 +59,14 @@ Can be overridden by your `wp-config.php`.
 Admin::disable_file_edits();
 ```
 
-## Site changes
+## Public site changes
 
 ### Stop guessing URLs
 
 Stops WordPress from redirecting a 404 to a similar URL.
 
 ```php
-use MakeWP\Site\Site;
+use MakeWP\Core\Site;
 
 Site::no_redirect_guess();
 ```
@@ -78,7 +78,7 @@ Site::no_redirect_guess();
 Hides Bedrock's "Search engine indexing has been discouraged" admin notice.
 
 ```php
-use MakeWP\Site\Plugins\Bedrock;
+use MakeWP\Core\Plugins\Bedrock;
 
 Bedrock::remove_admin_notice();
 ```
