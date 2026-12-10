@@ -12,7 +12,7 @@ Add path repo to `composer.json.repositories`:
     "symlink": true,
     "relative": false
   }
-},
+}
 ```
 
 Install package with `composer require makewp/core:@dev`.
@@ -32,7 +32,7 @@ services:
   appserver:
     overrides:
       volumes:
-        - /{PATH FROM ROOT TO}/makewp-dev/site:/{PATH FROM ROOT TO}/makewp-dev/site
+        - /{PATH FROM ROOT TO}/makewp-dev/core:/{PATH FROM ROOT TO}/makewp-dev/core
 ```
 
 Rebuild Lando: `lando rebuild -y`.

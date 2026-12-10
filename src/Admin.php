@@ -27,4 +27,53 @@ final class Admin {
 			define( 'DISALLOW_FILE_MODS', true );
 		}
 	}
+
+	/**
+	 * Remove dashboard widgets. Defaults to "WordPress Events and News" and "Quick Draft".
+	 * Removes from every dashboard column, so caller doesn't need to know in which it's registered.
+	 *
+	 * @see https://developer.wordpress.org/reference/functions/wp_dashboard_setup/
+	 *
+	 * @param string[] $ids Meta box IDs to remove.
+	 */
+	public static function dashboard_widgets_remove(
+    array $ids = [
+      'dashboard_primary',
+      'dashboard_quick_press'
+    ]
+  ): void {
+		add_action(
+			'wp_dashboard_setup',
+			function () use ( $ids ): void {
+				foreach ( $ids as $id ) {
+					foreach ( [ 'normal', 'side', 'column3', 'column4' ] as $context ) {
+						remove_meta_box( $id, 'dashboard', $context );
+					}
+				}
+			}
+		);
+	}
+
+	/**
+	 * Change default dashboard widget layout.
+   * Users can still modify.
+	 *
+	 * @see https://developer.wordpress.org/reference/hooks/get_user_option_option/
+	 */
+	public static function dashboard_widgets_default_layout(): void {
+		add_filter(
+			'get_user_option_meta-box-order_dashboard',
+			function ( $order ) {
+				if ( ! empty( $order ) ) {
+					return $order;
+				}
+				return [
+					'normal'  => 'dashboard_right_now,dashboard_site_health',
+					'side'    => 'dashboard_activity',
+					'column3' => '',
+					'column4' => '',
+				];
+			}
+		);
+	}
 }

@@ -59,6 +59,26 @@ Can be overridden by your `wp-config.php`.
 Admin::disable_file_edits();
 ```
 
+### Remove dashboard widgets
+
+Removes widgets from the admin dashboard by meta box ID. Defaults to the "WordPress Events and News" and "Quick Draft" widgets.
+
+```php
+# Remove the default widgets
+Admin::remove_dashboard_widgets();
+
+# Remove specific widgets
+Admin::remove_dashboard_widgets( [ 'dashboard_activity', 'dashboard_site_health' ] );
+```
+
+### Set default dashboard widget layout
+
+Puts "At a Glance" then "Site Health Status" in the first column, and "Activity" in the second. Applies only to users who haven't arranged their dashboard. Users can still drag widgets, and their saved layout replaces the default.
+
+```php
+Admin::dashboard_widget_layout();
+```
+
 ## Public site changes
 
 ```php
