@@ -61,24 +61,18 @@ Admin::disable_file_edits();
 
 ## Public site changes
 
-### Stop guessing URLs
-
-Stops WordPress from redirecting a 404 to a similar URL.
-
 ```php
 use MakeWP\Core\Site;
 
+// Stop WordPress from redirecting a 404 to a similar URL.
 Site::no_redirect_guess();
 ```
 
 ## Plugins
 
-### Bedrock
-
-Hides Bedrock's "Search engine indexing has been discouraged" admin notice.
-
 ```php
-use MakeWP\Core\Plugins\Bedrock;
+use MakeWP\Core\Plugins;
 
-Bedrock::remove_admin_notice();
+// Hide Bedrock's persistant admin notice.
+Plugins\Bedrock::remove_admin_notice();
 ```

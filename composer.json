@@ -26,19 +26,19 @@
   "require": {
     "php": ">=8.1"
   },
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.4"
+  },
   "config": {
     "sort-packages": true,
     "allow-plugins": {
       "dealerdirect/phpcodesniffer-composer-installer": true
     }
   },
-  "minimum-stability": "stable",
-  "prefer-stable": true,
-  "require-dev": {
-    "wp-coding-standards/wpcs": "^3.4"
-  },
   "scripts": {
     "lint": "phpcs",
     "lint:fix": "phpcbf"
-  }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }
