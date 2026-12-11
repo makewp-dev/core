@@ -2,6 +2,9 @@
 
 Delete when complete.
 
+- Site::disable_xmlrpc() kills pingbacks, but wp admin setting will still look like it works. Need to remove that, too.
+- gotta be better name than Site::cull_output()
+
 - Create some way for consumers to load our entire recommended set of changes.
 - Port code from Launchpad
 - Port code from Chinasource
@@ -14,3 +17,4 @@ Delete when complete.
   - remove wordpress logo from top left (just links to wordpress stuff and takes up space)
   - remove dropdowns under link to dashboard/public site
   - remove customize link
+- on logout, if in site, stay on the same page; if in admin, redirect to home page.

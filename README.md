@@ -87,6 +87,19 @@ use MakeWP\Core\Site;
 
 // Stop WordPress from redirecting a 404 to a similar URL.
 Site::no_redirect_guess();
+
+// Stop WordPress from using Gravatar.
+Site::remove_gravatar();
+
+// Don't fallback nav menu to page list.
+Site::no_nav_menu_fallback();
+
+// Remove feed links, emoji fallbacks, REST API discovery links, generator tags,
+// shortlinks, adjacent post links, and the RSD link.
+Site::cull_output();
+
+// Turn off XML-RPC and pingbacks.
+Site::disable_xmlrpc();
 ```
 
 ## Plugins
