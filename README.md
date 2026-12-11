@@ -65,10 +65,10 @@ Removes widgets from the admin dashboard by meta box ID. Defaults to the "WordPr
 
 ```php
 # Remove the default widgets
-Admin::remove_dashboard_widgets();
+Admin::dashboard_widgets_remove();
 
 # Remove specific widgets
-Admin::remove_dashboard_widgets( [ 'dashboard_activity', 'dashboard_site_health' ] );
+Admin::dashboard_widgets_remove( [ 'dashboard_activity', 'dashboard_site_health' ] );
 ```
 
 ### Set default dashboard widget layout
@@ -76,7 +76,23 @@ Admin::remove_dashboard_widgets( [ 'dashboard_activity', 'dashboard_site_health'
 Puts "At a Glance" then "Site Health Status" in the first column, and "Activity" in the second. Applies only to users who haven't arranged their dashboard. Users can still drag widgets, and their saved layout replaces the default.
 
 ```php
-Admin::dashboard_widget_layout();
+Admin::dashboard_widgets_default_layout();
+```
+
+## Block editor changes
+
+```php
+use MakeWP\Core\Admin\BlockEditor;
+
+// Remove block patterns that come with WordPress.
+// The theme should own the design system.
+BlockEditor::remove_core_block_patterns();
+
+// Stop block inserter from searching for "block plugins".
+BlockEditor::remove_block_plugin_search();
+
+// Remove Openverse from media inserters.
+BlockEditor::remove_openverse_search();
 ```
 
 ## Public site changes

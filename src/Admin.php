@@ -11,7 +11,6 @@ namespace MakeWP\Core;
  * WordPress admin settings.
  */
 final class Admin {
-
 	/**
 	 * Disallow the theme and plugin file editors in every environment.
 	 * Disallow all file modifications - including core, theme, and plugin installs and updates - except on local or development.
@@ -37,11 +36,11 @@ final class Admin {
 	 * @param string[] $ids Meta box IDs to remove.
 	 */
 	public static function dashboard_widgets_remove(
-    array $ids = [
-      'dashboard_primary',
-      'dashboard_quick_press'
-    ]
-  ): void {
+		array $ids = [
+			'dashboard_primary',
+			'dashboard_quick_press',
+		]
+	): void {
 		add_action(
 			'wp_dashboard_setup',
 			function () use ( $ids ): void {
@@ -56,7 +55,7 @@ final class Admin {
 
 	/**
 	 * Change default dashboard widget layout.
-   * Users can still modify.
+	 * Users can still modify.
 	 *
 	 * @see https://developer.wordpress.org/reference/hooks/get_user_option_option/
 	 */

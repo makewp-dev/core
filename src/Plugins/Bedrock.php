@@ -11,7 +11,6 @@ namespace MakeWP\Core\Plugins;
  * Bedrock boilerplate settings.
  */
 final class Bedrock {
-
 	/**
 	 * Hide Bedrock's "Search engine indexing has been discouraged" notice.
 	 */

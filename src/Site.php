@@ -11,7 +11,6 @@ namespace MakeWP\Core;
  * Public site behavior.
  */
 final class Site {
-
 	/**
 	 * Stop WordPress from redirecting a 404 to a guessed URL.
 	 *

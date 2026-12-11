@@ -11,7 +11,6 @@ namespace MakeWP\Core;
  * Post type registration and post type support.
  */
 final class Models {
-
 	/**
 	 * Add excerpts to pages.
 	 */
