@@ -59,6 +59,14 @@ Can be overridden by your `wp-config.php`.
 Admin::disable_file_edits();
 ```
 
+### Reorder admin menu
+
+Puts Pages and every custom post type directly below the first separator. Dashboard and any plugin items above that separator stay there. Custom post types keep their registration order. The rest of the menu follows in its default order.
+
+```php
+Admin::reorder_menu();
+```
+
 ### Remove dashboard widgets
 
 Removes widgets from the admin dashboard by meta box ID. Defaults to the "WordPress Events and News" and "Quick Draft" widgets.
