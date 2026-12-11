@@ -45,45 +45,22 @@ Models::page_supports_excerpt();
 
 ```php
 use MakeWP\Core\Admin;
-```
 
-### Disable file edits
-
-Disables file edits in browser.
-
-Disables file modifications, including core, theme, and plugin installs and updates except where `wp_get_environment_type()` is `local` or `development`.
-
-Can be overridden by your `wp-config.php`.
-
-```php
+// Disable file edits in the browser.
+// Disable core, theme, and plugin installs + updates
+// unless wp_get_environment_type() = local or development.
+// wp-config.php can override.
 Admin::disable_file_edits();
-```
 
-### Reorder admin menu
-
-Puts Pages and every custom post type directly below the first separator. Dashboard and any plugin items above that separator stay there. Custom post types keep their registration order. The rest of the menu follows in its default order.
-
-```php
+// Pages, custom post types, Posts, etc.
 Admin::reorder_menu();
-```
 
-### Remove dashboard widgets
-
-Removes widgets from the admin dashboard by meta box ID. Defaults to the "WordPress Events and News" and "Quick Draft" widgets.
-
-```php
-# Remove the default widgets
+// Remove dashboard widgets by meta box ID.
+// Default = remove "WordPress Events and News" and "Quick Draft".
 Admin::dashboard_widgets_remove();
-
-# Remove specific widgets
 Admin::dashboard_widgets_remove( [ 'dashboard_activity', 'dashboard_site_health' ] );
-```
 
-### Set default dashboard widget layout
-
-Puts "At a Glance" then "Site Health Status" in the first column, and "Activity" in the second. Applies only to users who haven't arranged their dashboard. Users can still drag widgets, and their saved layout replaces the default.
-
-```php
+// Change default dashboard layout.
 Admin::dashboard_widgets_default_layout();
 ```
 
